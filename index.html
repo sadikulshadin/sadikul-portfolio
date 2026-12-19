@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sadikul Shadin — Brand identity and web design</title>
+<meta name="description" content="Sadikul Shadin is a freelance graphic and web designer in Bangladesh working with founders and small studios on identity, packaging and web design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+--background:#ffffff;
+--foreground:#17150f;
+--card:#ffffff;
+--card-foreground:#17150f;
+--primary:#c2410c;
+--primary-foreground:#ffffff;
+--secondary:#efe9df;
+--secondary-foreground:#17150f;
+--muted:#efe9df;
+--muted-foreground:#5c574d;
+--accent:#c2410c;
+--accent-foreground:#ffffff;
+--border:#e2dcd1;
+--ring:#c2410c;
+--radius:4px;
+--shadow:0 1px 2px rgba(23,21,15,.06);
+--font-display:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+--font-sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+img,video{max-width:100%;height:auto}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.1;letter-spacing:-0.02em;margin:0;color:var(--foreground)}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:var(--radius);border:1px solid transparent;font-family:var(--font-display);font-weight:600;font-size:16px;line-height:1;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.btn-primary{background:var(--primary);color:var(--primary-foreground)}
+.btn-primary:hover{background:color-mix(in srgb,var(--primary) 86%,var(--foreground))}
+.btn-ghost{background:transparent;color:var(--foreground);border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--foreground)}
+.textlink{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-weight:600;font-size:16px;color:var(--foreground);border-bottom:1px solid var(--foreground);padding-bottom:2px;min-height:44px}
+.textlink:hover{color:var(--primary);border-color:var(--primary)}
+.textlink svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--background) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:-0.02em;color:var(--foreground);white-space:nowrap}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{font-family:var(--font-display);font-weight:500;font-size:15px;color:var(--muted-foreground);padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--foreground)}
+.header-actions{display:flex;align-items:center;gap:16px}
+.menu-btn{display:none;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--foreground);cursor:pointer}
+.menu-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+
+/* hero */
+.hero{padding:88px 0 96px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:end}
+.hero h1{font-size:clamp(40px,5.2vw,64px);font-weight:800;max-width:15ch}
+.hero-copy{margin-top:24px;font-size:18px;line-height:1.65;color:var(--muted-foreground);max-width:48ch}
+.hero-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:32px}
+.hero-availability{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:14px;font-weight:500;color:var(--foreground)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--primary);flex:none}
+.hero-figure{margin:0}
+.hero-figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:calc(var(--radius) * 3);border:1px solid var(--border);display:block}
+.hero-figure figcaption{margin-top:12px;font-size:13px;color:var(--muted-foreground)}
+
+/* section shell */
+.section{padding:80px 0}
+.section + .section{padding-top:0}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.section-head h2{font-size:clamp(28px,3.4vw,36px)}
+.section-head .textlink{font-size:15px}
+
+/* work */
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.work-card{display:flex;flex-direction:column;min-width:0}
+.work-card a{display:block}
+.work-thumb{position:relative;overflow:hidden;border-radius:calc(var(--radius) * 3);border:1px solid var(--border);background:var(--secondary)}
+.work-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .4s ease}
+.work-card a:hover .work-thumb img{transform:scale(1.03)}
+.work-meta{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:16px}
+.work-meta h3{font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-0.01em}
+.work-meta .year{font-family:var(--font-display);font-size:14px;font-weight:500;color:var(--muted-foreground);flex:none}
+.work-sub{margin-top:6px;font-size:14px;color:var(--muted-foreground)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.about-text p{font-size:18px;line-height:1.65;max-width:52ch}
+.about-text p + p{margin-top:20px;color:var(--muted-foreground)}
+.tools{margin-top:32px}
+.tools-label{font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground)}
+.tools ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tools li{font-family:var(--font-display);font-size:14px;font-weight:500;padding:6px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--foreground)}
+.about-figure{margin:0}
+.about-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--radius) * 3);border:1px solid var(--border);display:block}
+
+/* services */
+.services-band{background:var(--secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 0}
+.service-list{border-top:1px solid var(--border)}
+.service-row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;padding:28px 0;border-bottom:1px solid var(--border);align-items:baseline}
+.service-row h3{font-size:22px;font-weight:600;letter-spacing:-0.01em}
+.service-row p{font-size:17px;color:var(--muted-foreground);max-width:60ch}
+
+/* process */
+.process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.step{padding-top:20px;border-top:2px solid var(--foreground)}
+.step h3{font-size:20px;font-weight:700;margin-bottom:10px}
+.step p{font-size:16px;color:var(--muted-foreground);max-width:36ch}
+
+/* contact */
+.contact-band{background:var(--foreground);color:var(--background);padding:88px 0}
+.contact-band h2{color:var(--background);font-size:clamp(30px,4vw,44px);max-width:18ch}
+.contact-band .contact-line{margin-top:16px;font-size:18px;color:color-mix(in srgb,var(--background) 72%,transparent);max-width:48ch}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:end}
+.contact-email{display:inline-block;margin-top:32px;font-family:var(--font-display);font-weight:700;font-size:clamp(20px,2.4vw,26px);letter-spacing:-0.01em;color:var(--background);border-bottom:1px solid color-mix(in srgb,var(--background) 40%,transparent);padding-bottom:4px;min-height:44px;word-break:break-word}
+.contact-email:hover{border-color:var(--background)}
+.contact-actions{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.contact-band .btn-primary{background:var(--primary);color:var(--primary-foreground)}
+.contact-social{display:flex;flex-direction:column;gap:4px;justify-content:flex-end}
+.contact-social a{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--background) 22%,transparent);font-family:var(--font-display);font-weight:500;font-size:16px;color:var(--background)}
+.contact-social a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.contact-social a:hover{color:color-mix(in srgb,var(--background) 70%,transparent)}
+
+/* footer */
+.site-footer{padding:56px 0 40px;background:var(--background)}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.footer-name{font-family:var(--font-display);font-weight:800;font-size:18px;letter-spacing:-0.01em}
+.footer-role{margin-top:6px;font-size:14px;color:var(--muted-foreground)}
+.footer-col h4{font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:12px}
+.footer-col li{margin-bottom:2px}
+.footer-col a{display:inline-flex;align-items:center;min-height:36px;font-size:15px;color:var(--foreground)}
+.footer-col a:hover{color:var(--primary)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--border);font-size:14px;color:var(--muted-foreground)}
+
+@media (max-width:900px){
+.hero-grid{grid-template-columns:1fr;gap:40px;align-items:start}
+.hero-figure img{aspect-ratio:16/10;max-height:420px}
+.work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+.about-grid{grid-template-columns:1fr;gap:40px}
+.service-row{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px}
+.process-grid{grid-template-columns:1fr;gap:24px}
+.contact-grid{grid-template-columns:1fr;gap:40px}
+.footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+.footer-grid > div:first-child{grid-column:1 / -1}
+}
+
+@media (max-width:520px){
+html,body{overflow-x:hidden}
+body{font-size:15px;line-height:1.65;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.wrap{padding:0 18px}
+.site-header{position:sticky}
+.header-inner{height:56px;gap:12px}
+.wordmark{font-size:17px}
+.nav{display:none}
+.header-actions .btn-primary{display:none}
+.menu-btn{display:inline-flex}
+.hero{padding:32px 0 40px}
+.hero-grid{gap:28px}
+.hero h1{font-size:clamp(28px,8.6vw,34px);line-height:1.12;letter-spacing:-0.02em;max-width:none}
+.hero-copy{margin-top:16px;font-size:15px;max-width:none}
+.hero-actions{margin-top:24px;gap:8px;flex-direction:column;align-items:stretch}
+.hero-actions .btn{width:100%;height:48px}
+.hero-actions .textlink{justify-content:center;border-bottom:none;color:var(--primary);min-height:44px}
+.hero-availability{margin-top:16px;font-size:13px}
+.hero-figure img{aspect-ratio:16/11;max-height:240px;border-radius:calc(var(--radius) * 3)}
+.hero-figure figcaption{font-size:13px;margin-top:8px}
+.section{padding:48px 0}
+.section + .section{padding-top:0}
+.section-head{margin-bottom:24px;gap:12px}
+.section-head h2{font-size:clamp(22px,6.4vw,24px);line-height:1.2}
+.section-head .textlink{font-size:14px;min-height:36px}
+.work-grid{grid-template-columns:1fr;gap:28px}
+.work-thumb img{aspect-ratio:4/3}
+.work-meta{margin-top:12px}
+.work-meta h3{font-size:18px}
+.work-sub{font-size:13px;margin-top:4px}
+.about-text p{font-size:15px}
+.about-text p + p{margin-top:14px}
+.tools{margin-top:24px}
+.tools ul{gap:6px}
+.tools li{font-size:13px;padding:5px 10px}
+.about-figure img{aspect-ratio:4/3;max-height:260px}
+.services-band{padding:48px 0}
+.service-row{grid-template-columns:1fr;gap:6px;padding:20px 0}
+.service-row h3{font-size:19px}
+.service-row p{font-size:15px}
+.process-grid{gap:20px}
+.step{padding-top:14px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{font-size:15px}
+.contact-band{padding:48px 0}
+.contact-band h2{font-size:clamp(24px,7vw,28px);line-height:1.2}
+.contact-band .contact-line{font-size:15px;margin-top:12px}
+.contact-email{font-size:18px;margin-top:24px}
+.contact-actions{margin-top:24px;gap:12px}
+.contact-actions .btn{width:100%;height:48px}
+.contact-social a{min-height:48px;font-size:15px}
+.site-footer{padding:40px 0 24px}
+.footer-grid{grid-template-columns:1fr;gap:24px}
+.footer-grid > div:first-child{grid-column:auto}
+.footer-bottom{margin-top:24px;padding-top:16px;font-size:13px;gap:8px}
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--border);padding:8px 18px calc(8px + env(safe-area-inset-bottom));display:block}
+.mobile-bar .btn{width:100%;height:48px}
+}
+@media (min-width:521px){.mobile-bar{display:none}}
+
+.hero-figure img{max-height:600px}
+.about-figure img{max-height:520px}
+
+@media (max-width: 520px) {
+  html, body { overflow-x: hidden; }
+  body { font-size: 16px; line-height: 1.6; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .wrap { padding: 0 18px; max-width: 100%; }
+  h1, h2, h3, h4 { overflow-wrap: break-word; }
+  img, video { max-width: 100%; height: auto; }
+  .hero-grid &gt; *, .work-grid &gt; *, .about-grid &gt; *, .process-grid &gt; *, .contact-grid &gt; *, .footer-grid &gt; *, .service-row &gt; * { min-width: 0; }
+
+  /* section 1 — header */
+  .site-header { position: sticky; top: 0; background: var(--background); backdrop-filter: none; }
+  .header-inner { height: 56px; gap: 12px; }
+  .wordmark { font-size: 17px; }
+  .nav { display: none; }
+  .header-actions { gap: 8px; }
+  .header-actions .btn-primary { display: none; }
+  .menu-btn { display: inline-flex; width: 44px; height: 44px; }
+  .site-header.nav-open .nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; left: 0; right: 0; top: 100%; background: var(--background); border-bottom: 1px solid var(--border); padding: 4px 18px 12px; }
+  .site-header.nav-open .nav a { min-height: 48px; font-size: 16px; color: var(--foreground); border-bottom: 1px solid var(--border); }
+
+  /* section 2 — hero */
+  .hero { padding: 24px 0 40px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+  .hero h1 { font-size: 30px; line-height: 1.12; letter-spacing: -0.02em; max-width: none; }
+  .hero-copy { margin-top: 14px; font-size: 16px; line-height: 1.55; max-width: none; }
+  .hero-actions { margin-top: 20px; gap: 12px; flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; height: 48px; }
+  .hero-actions .textlink { justify-content: center; border-bottom: none; color: var(--primary); min-height: 44px; font-size: 15px; }
+  .hero-availability { margin-top: 14px; font-size: 13px; }
+  .hero-figure img { aspect-ratio: 16/10; max-height: 220px; object-fit: cover; }
+  .hero-figure figcaption { margin-top: 8px; font-size: 13px; }
+
+  /* section 3 — work */
+  .section { padding: 44px 0; }
+  .section + .section { padding-top: 0; }
+  .section-head { margin-bottom: 20px; gap: 8px; align-items: center; }
+  .section-head h2 { font-size: 22px; line-height: 1.2; }
+  .section-head .textlink { font-size: 14px; min-height: 36px; }
+  .work-grid { grid-template-columns: 1fr; gap: 28px; }
+  .work-thumb img { aspect-ratio: 4/3; }
+  .work-meta { margin-top: 10px; gap: 10px; flex-wrap: wrap; }
+  .work-meta h3 { font-size: 17px; line-height: 1.3; }
+  .work-meta .year { font-size: 13px; }
+  .work-sub { margin-top: 4px; font-size: 13px; }
+
+  /* section 4 — about */
+  .about-grid { grid-template-columns: 1fr; gap: 28px; }
+  .about-text p { font-size: 16px; line-height: 1.6; max-width: none; }
+  .about-text p + p { margin-top: 14px; }
+  .tools { margin-top: 22px; }
+  .tools ul { gap: 6px; margin-top: 10px; }
+  .tools li { font-size: 13px; padding: 6px 10px; }
+  .about-figure img { aspect-ratio: 4/3; max-height: 240px; object-fit: cover; }
+
+  /* section 5 — services */
+  .services-band { padding: 44px 0; }
+  .service-row { grid-template-columns: 1fr; gap: 4px; padding: 18px 0; }
+  .service-row h3 { font-size: 19px; }
+  .service-row p { font-size: 16px; max-width: none; }
+
+  /* section 6 — process */
+  .process-grid { grid-template-columns: 1fr; gap: 20px; }
+  .step { padding-top: 14px; }
+  .step h3 { font-size: 18px; margin-bottom: 6px; }
+  .step p { font-size: 15px; max-width: none; }
+
+  /* section 7 — contact */
+  .contact-band { padding: 44px 0; }
+  .contact-grid { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+  .contact-band h2 { font-size: 26px; line-height: 1.2; max-width: none; }
+  .contact-band .contact-line { margin-top: 12px; font-size: 16px; max-width: none; }
+  .contact-email { margin-top: 20px; font-size: 18px; min-height: 44px; word-break: break-word; }
+  .contact-actions { margin-top: 20px; gap: 12px; }
+  .contact-actions .btn { width: 100%; height: 48px; }
+  .contact-social a { min-height: 48px; font-size: 16px; }
+
+  /* section 8 — footer */
+  .site-footer { padding: 36px 0 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .footer-grid &gt; div:first-child { grid-column: auto; }
+  .footer-col h4 { margin-bottom: 8px; }
+  .footer-col a { min-height: 40px; font-size: 15px; }
+  .footer-bottom { margin-top: 20px; padding-top: 14px; font-size: 13px; gap: 6px; flex-direction: column; align-items: flex-start; }
+
+  /* section 9 — mobile bar */
+  .mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); border-top: 1px solid var(--border); padding: 8px 18px calc(8px + env(safe-area-inset-bottom)); display: block; }
+  .mobile-bar .btn { width: 100%; height: 48px; }
+}
+
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 0%,color-mix(in srgb,var(--secondary) 90%,transparent) 0%,transparent 70%);pointer-events:none;z-index:0}
+.hero .hero-grid{position:relative;z-index:1}
+.hero .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;padding:6px 12px;border:1px solid var(--border);border-radius:calc(var(--radius) * 6);background:var(--card);box-shadow:var(--shadow)}
+.hero h1{max-width:16ch}
+.hero h1 .hero-accent{color:var(--primary)}
+.hero-copy{max-width:46ch}
+.hero-figure{position:relative}
+.hero-figure img{box-shadow:0 18px 40px -24px color-mix(in srgb,var(--foreground) 45%,transparent)}
+.hero-figure::after{content:"";position:absolute;inset:auto -14px -14px auto;width:72px;height:72px;border-radius:calc(var(--radius) * 3);background:var(--primary);opacity:.12;z-index:-1}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;padding-top:24px;border-top:1px solid var(--border)}
+.hero-stat strong{display:block;font-family:var(--font-display);font-weight:800;font-size:24px;letter-spacing:-0.02em;color:var(--foreground)}
+.hero-stat span{display:block;margin-top:2px;font-size:13px;color:var(--muted-foreground)}
+@media (max-width:900px){
+.hero-stats{gap:16px;margin-top:32px}
+.hero-stat strong{font-size:20px}
+}
+@media (max-width:520px){
+.hero .hero-eyebrow{margin-bottom:14px;font-size:12px;padding:5px 10px}
+.hero h1{max-width:none}
+.hero-figure::after{display:none}
+.hero-stats{gap:12px;margin-top:24px;padding-top:18px}
+.hero-stat strong{font-size:18px}
+.hero-stat span{font-size:12px}
+}
+</style>
+</head><body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">Sadikul Shadin</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary" href="#contact">Start a project</a>
+      <button class="menu-btn" type="button" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-eyebrow eyebrow"><span class="dot" aria-hidden="true"></span>Freelance designer · Bangladesh</p>
+        <h1>I design brand identities and websites for <span class="hero-accent">small teams</span>.</h1>
+        <p class="hero-copy">Freelance designer based in Bangladesh, working with founders and studios on identity, packaging and web design. Currently taking on new projects for 2027.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Start a project</a>
+          <a class="textlink" href="#work">See selected work
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+        <p class="hero-availability"><span class="dot" aria-hidden="true"></span>Available for new projects</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>Identity</strong>
+            <span>Naming, logo, type and colour</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Web design</strong>
+            <span>Marketing sites and landing pages</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Packaging</strong>
+            <span>Structure, artwork and print files</span>
+          </div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/office-work_I9INCIK831.jpg" width="960" height="640" alt="A bright studio desk with a laptop, papers and a plant.">
+        <figcaption>Studio work, Dhaka</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <a class="textlink" href="#work">All projects
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+      <div class="work-grid">
+
+        <article class="work-card">
+          <a href="#work">
+            <div class="work-thumb">
+              <img src="https://cdn.stocksnap.io/img-thumbs/960w/72RTRWFO25.jpg" width="960" height="720" alt="Stationery mockup with a business card and letterhead on a plain surface." loading="lazy">
+            </div>
+            <div class="work-meta">
+              <h3>Brand identity, specialty coffee</h3>
+              <span class="year">2026</span>
+            </div>
+            <p class="work-sub">Identity</p>
+          </a>
+        </article>
+
+        <article class="work-card">
+          <a href="#work">
+            <div class="work-thumb">
+              <img src="https://cdn.stocksnap.io/img-thumbs/960w/USP4WCYPBW.jpg" width="960" height="720" alt="A plain cardboard box photographed from above, ready for packaging artwork." loading="lazy">
+            </div>
+            <div class="work-meta">
+              <h3>Packaging, skincare line</h3>
+              <span class="year">2026</span>
+            </div>
+            <p class="work-sub">Packaging</p>
+          </a>
+        </article>
+
+        <article class="work-card">
+          <a href="#work">
+            <div class="work-thumb">
+              <img src="https://cdn.stocksnap.io/img-thumbs/960w/P6HXICOTZ5.jpg" width="960" height="720" alt="A set of design mockups laid out on a table for a website presentation." loading="lazy">
+            </div>
+            <div class="work-meta">
+              <h3>Website, architecture studio</h3>
+              <span class="year">2025</span>
+            </div>
+            <p class="work-sub">Web design</p>
+          </a>
+        </article>
+
+        <article class="work-card">
+          <a href="#work">
+            <div class="work-thumb">
+              <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTEyL2xyL3VtZXN2a3NuZ2s0MTkxLWltYWdlLmpwZw.jpg" width="960" height="720" alt="A printed advertising poster with large display type." loading="lazy">
+            </div>
+            <div class="work-meta">
+              <h3>Editorial design, quarterly magazine</h3>
+              <span class="year">2025</span>
+            </div>
+            <p class="work-sub">Editorial</p>
+          </a>
+        </article>
+
+        <article class="work-card">
+          <a href="#work">
+            <div class="work-thumb">
+              <img src="https://cdn.stocksnap.io/img-thumbs/960w/phone-mockup_X61BLU7P3E.jpg" width="960" height="720" alt="A phone lying on a desk, showing an app screen." loading="lazy">
+            </div>
+            <div class="work-meta">
+              <h3>Identity, fintech app</h3>
+              <span class="year">2024</span>
+            </div>
+            <p class="work-sub">Identity</p>
+          </a>
+        </article>
+
+        <article class="work-card">
+          <a href="#work">
+            <div class="work-thumb">
+              <img src="https://cdn.stocksnap.io/img-thumbs/960w/art-posters_8YEIP5GVCW.jpg" width="960" height="720" alt="A set of printed art posters pinned to a wall." loading="lazy">
+            </div>
+            <div class="work-meta">
+              <h3>Poster series, music festival</h3>
+              <span class="year">2024</span>
+            </div>
+            <p class="work-sub">Print</p>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm Sadikul, a designer who works end to end: research, identity, then the website that carries it. I like plain language, strong type and systems that a team can actually keep using.</p>
+          <p>I work directly with founders, so there is no account manager between the idea and the work.</p>
+          <div class="tools">
+            <p class="tools-label">Tools</p>
+            <ul>
+              <li>Figma</li>
+              <li>Illustrator</li>
+              <li>Photoshop</li>
+              <li>Webflow</li>
+              <li>After Effects</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="about-figure">
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/minimalist-desk_Y5OHVATPFF.jpg" width="960" height="640" alt="A clean desk with a laptop, notebook and a pen." loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-band" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What I do</h2>
+      </div>
+      <div class="service-list">
+        <div class="service-row">
+          <h3>Brand identity</h3>
+          <p>Naming, logo, type and colour, plus the guidelines to keep it consistent.</p>
+        </div>
+        <div class="service-row">
+          <h3>Web design</h3>
+          <p>Marketing sites and landing pages, designed and built.</p>
+        </div>
+        <div class="service-row">
+          <h3>Packaging</h3>
+          <p>Structure, artwork and print-ready files for small runs.</p>
+        </div>
+        <div class="service-row">
+          <h3>Art direction</h3>
+          <p>Photography, campaign and launch visuals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Process</h2>
+      </div>
+      <div class="process-grid">
+        <div class="step">
+          <h3>Brief</h3>
+          <p>We agree on the problem, the audience and what success looks like.</p>
+        </div>
+        <div class="step">
+          <h3>Design</h3>
+          <p>Two directions, then one refined with your feedback.</p>
+        </div>
+        <div class="step">
+          <h3>Handover</h3>
+          <p>Files, guidelines and a walkthrough so your team can run with it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-band" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Have a project in mind?</h2>
+        <p class="contact-line">Tell me what you're building and when you need it.</p>
+        <a class="contact-email" href="mailto:hello@sadikulshadin.com">hello@sadikulshadin.com</a>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:hello@sadikulshadin.com">Email me</a>
+        </div>
+      </div>
+      <div class="contact-social">
+        <a href="#contact">Behance
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+        </a>
+        <a href="#contact">Dribbble
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+        </a>
+        <a href="#contact">LinkedIn
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-name">Sadikul Shadin</p>
+        <p class="footer-role">Designer, Bangladesh</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="#contact">Behance</a></li>
+          <li><a href="#contact">Dribbble</a></li>
+          <li><a href="#contact">LinkedIn</a></li>
+          <li><a href="mailto:hello@sadikulshadin.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sadikul Shadin</span>
+      <span>hello@sadikulshadin.com</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-primary" href="#contact">Start a project</a>
+</div>
+
+<script>
+  const header = document.querySelector('.site-header');
+  const menuBtn = document.querySelector('.menu-btn');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn.addEventListener('click', () => {
+    const open = header.classList.toggle('nav-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => {
+    header.classList.remove('nav-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+</body></html>
